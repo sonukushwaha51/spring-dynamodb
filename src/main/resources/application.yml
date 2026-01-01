@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: spring-dynamodb
+  profiles:
+    active: local
+
+dynamodb:
+  region: us-east-1
+  endpointUrl: http://localhost:8000
+  table-name: notifications
+# Below two properties are bused in aws environment. not needed for local
+  arnRole: arn:aws:dynamodb:us-east-1:7656474:table/notifications # Only used in AWS environment in format arn:server:service:region::resource-name
+  webIdentityTokenFile: /testFile
