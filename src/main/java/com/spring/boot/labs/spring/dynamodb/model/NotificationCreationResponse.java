@@ -1,4 +1,4 @@
-package com.spring.boot.labs.spring.cassandra.model;
+package com.spring.boot.labs.spring.dynamodb.model;
 
 import lombok.Data;
 

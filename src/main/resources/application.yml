@@ -1,22 +1,13 @@
 spring:
   application:
-    name: spring-cassandra
-  cloud:
-    gcp:
-      pubsub:
-        topic: orders
-        project-id: eighth-saga-474816-a6
-      subscriber:
-        subscription-name: orders-management-delete-sub
-#      credentials:
-#        encoded-key: ENC(sjhdjs) // needed when application is not deployed in GCP
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
-      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
-  cassandra:
-    keyspace-name: trigger_notification
-    local-datacenter: datacenter1  # Nearest Data center
-    contact-points: localhost # list of IP addresses
-notifications:
-  ttl: 86400
+    name: spring-dynamodb
+  profiles:
+    active: local
+
+dynamodb:
+  region: us-east-1
+  endpointUrl: http://localhost:8000
+  table-name: notifications
+# Below two properties are bused in aws environment. not needed for local
+  arnRole: arn:aws:dynamodb:us-east-1:7656474:table/notifications # Only used in AWS environment in format arn:server:service:region::resource-name
+  webIdentityTokenFile: /testFile
